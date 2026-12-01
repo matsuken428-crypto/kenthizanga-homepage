@@ -46,42 +46,96 @@ function seasonStart(now = new Date()) {
   return Date.UTC(y, 6, 1);
 }
 
-async function fetchStats() {
-  const res = await fetch(JLEAGUE_PLAYER_URL, { headers: { "user-agent": UA, accept: "text/html" } });
+const PLAYER_ID = "1633289";
+const CLUB_PAGES = ["https://www.jleague.jp/club/miyazaki/day/", "https://www.jleague.jp/club/miyazaki/"];
+
+async function getText(url) {
+  const res = await fetch(url, { headers: { "user-agent": UA, accept: "text/html" } });
   if (!res.ok) throw new Error(`jleague ${res.status}`);
-  const html = (await res.text()).replace(/\\"/g, '"');
+  return (await res.text()).replace(/\\"/g, '"');
+}
+
+// Pull a JSON array that starts at `"key":[` out of a page.
+function jsonArrays(html, key) {
+  const out = [];
+  let i = -1;
+  while ((i = html.indexOf(`"${key}":[`, i + 1)) >= 0) {
+    const s = i + key.length + 3;
+    let depth = 0, j = s;
+    for (; j < html.length; j++) {
+      if (html[j] === "[") depth++;
+      else if (html[j] === "]" && --depth === 0) break;
+    }
+    try { out.push(JSON.parse(html.slice(s, j + 1))); } catch { /* skip */ }
+  }
+  return out;
+}
+
+const todayJst = () => {
+  const d = new Date(Date.now() + 9 * 3600e3);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+};
+
+// Goals by this player on one match page's official scorer list (0 if none / not played yet).
+async function goalsOnMatchPage(path) {
+  const html = await getText("https://www.jleague.jp" + path);
+  let best = 0;
+  for (const list of jsonArrays(html, "playerScoreList")) {
+    const n = list.filter((g) => String(g?.href || "").includes(PLAYER_ID) && !g?.ownGoal).length;
+    if (n > best) best = n;
+  }
+  return best;
+}
+
+async function fetchStats() {
+  const html = await getText(JLEAGUE_PLAYER_URL);
   const m = html.match(
     /"playerInfo":\{"numberOfAppearances":"?(\d+)"?,"goals":"?(\d+)"?,"assists":"?(\d+)"?/
   );
   if (!m) throw new Error("jleague stats not found");
+  // 1) The summary on the player page (the J.League refreshes it only every few days).
   const stats = { matches: Number(m[1]), goals: Number(m[2]), assists: Number(m[3]) };
 
-  // The summary numbers above are refreshed by the J.League only every few days, but the
-  // match-by-match history ("playerHistory") is updated right after each game.
-  // Count this season's league games from the history and use whichever is higher.
+  // 2) The match-by-match history on the same page, updated soon after each game.
+  const seen = new Set();
+  let matches = 0, goals = 0;
   try {
-    const i = html.indexOf('"playerHistory":[');
-    if (i >= 0) {
-      let depth = 0, j = i + 16;
-      for (; j < html.length; j++) {
-        if (html[j] === "[") depth++;
-        else if (html[j] === "]" && --depth === 0) break;
-      }
-      const history = JSON.parse(html.slice(i + 16, j + 1));
-      const from = seasonStart();
-      const league = history.filter((h) => {
-        const d = String(h.date || "").match(/^(\d{2})\/(\d{1,2})\/(\d{1,2})$/);
-        if (!d || !/明治安田/.test(h.competition || "")) return false;
-        return Date.UTC(2000 + Number(d[1]), Number(d[2]) - 1, Number(d[3])) >= from && h.appearance;
-      });
-      const matches = league.length;
-      const goals = league.reduce((a, h) => a + (Number(h.goals) || 0), 0);
-      if (matches > stats.matches) stats.matches = matches;
-      if (goals > stats.goals) stats.goals = goals;
+    const history = jsonArrays(html, "playerHistory")[0] || [];
+    const from = seasonStart();
+    for (const h of history) {
+      const id = String(h.id || "").match(/history-(\d{10})/);
+      if (id) seen.add(id[1]);
+      const d = String(h.date || "").match(/^(\d{2})\/(\d{1,2})\/(\d{1,2})$/);
+      if (!d || !/明治安田/.test(h.competition || "") || !h.appearance) continue;
+      if (Date.UTC(2000 + Number(d[1]), Number(d[2]) - 1, Number(d[3])) < from) continue;
+      matches++;
+      goals += Number(h.goals) || 0;
     }
-  } catch {
-    // keep the summary numbers
-  }
+  } catch { /* keep going */ }
+
+  // 3) The official scorer list of the club's latest match that is not in the history yet
+  //    (on match day the history can lag; the match page lists scorers live).
+  try {
+    const paths = new Set();
+    for (const url of CLUB_PAGES) {
+      const page = await getText(url).catch(() => "");
+      for (const p of page.match(/\/match\/j[123]\/\d{4}\/\d{6}/g) || []) paths.add(p);
+      if (paths.size) break;
+    }
+    const today = todayJst();
+    for (const p of paths) {
+      const [, year, md] = p.match(/(\d{4})\/(\d{6})$/);
+      const key = year + md; // same form as the history ids, e.g. 2026112912
+      if (seen.has(key)) continue;
+      const when = Date.UTC(Number(year), Number(md.slice(0, 2)) - 1, Number(md.slice(2, 4)));
+      if (when > today || when < seasonStart()) continue;
+      const g = await goalsOnMatchPage(p + "/");
+      if (g > 0) { goals += g; matches++; } // scored, so he played
+    }
+  } catch { /* keep going */ }
+
+  if (matches > stats.matches) stats.matches = matches;
+  if (goals > stats.goals) stats.goals = goals;
   return stats;
 }
 
