@@ -104,6 +104,7 @@ section+section{border-top:1px solid var(--line)}
 .brand-sub{text-align:center;font-size:12px;letter-spacing:.1em;color:var(--sub);margin-top:10px;text-transform:uppercase}
 .tile{background:var(--tile);margin-top:32px}
 .tile img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.tile img.natural{aspect-ratio:auto;height:auto}
 .pair{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line);margin-top:32px}
 .pair>div{padding:22px 0;border-bottom:1px solid var(--line)}
 .pair h3{font-size:17px;font-weight:700}
@@ -121,11 +122,10 @@ section+section{border-top:1px solid var(--line)}
 /* podcast */
 .podcast-desc{text-align:center;font-size:15px;line-height:2}
 .tags{text-align:center;margin-top:14px;font-size:12px;letter-spacing:.06em;color:var(--sub)}
-.pod-art{display:flex;justify-content:center;margin-top:24px}
-.pod-art img{width:120px;height:120px}
 .pod-card{background:var(--tile);margin-top:36px;padding:32px 24px 28px}
 .pod-head{display:flex;align-items:center;gap:16px}
-.pod-icon{width:64px;height:64px;background:var(--bg);display:grid;place-items:center;font-size:32px;flex:none}
+.pod-icon{width:64px;height:64px;background:var(--bg);display:grid;place-items:center;font-size:32px;flex:none;overflow:hidden}
+.pod-icon img{width:100%;height:100%;object-fit:cover}
 .pod-name{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
 .pod-sub{font-size:12px;letter-spacing:.08em;color:var(--sub);margin-top:4px}
 .pod-card .list{margin-top:24px}
@@ -238,12 +238,12 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
       <div class="tab"><h2>Note</h2></div>
       <p class="brand">ケンチのナカミ💭</p>
       <p class="brand-sub">Matsumoto Kentshizanga — Membership</p>
-      <div class="tile"><img src="images/nakami.jpg" alt="ケンチのナカミ💭" width="1544" height="1019" loading="lazy"></div>
+      <div class="tile"><img class="natural" src="images/nakami.jpg" alt="ケンチのナカミ💭" width="1544" height="810" loading="lazy"></div>
       <div class="pair">
         <div>
           <h3>会員限定note</h3>
           <p class="freq">不定期更新 — ARTICLE</p>
-          <p class="jp"><span>ニッチすぎる話題、</span><span>リクエストのあったテーマ、</span><span>最近の気づき、</span><span>など</span><span>メンバーシップ限定の</span><span>ニッチな記事。</span></p>
+          <p class="jp"><span>ニッチすぎる話題、</span><span>リクエストのあったテーマ、</span><span>最近の気づき、</span><span>など</span><span>メンバーシップ限定の</span><span>ニッチなテーマの記事。</span></p>
         </div>
         <div>
           <h3>ラジオ配信</h3>
@@ -271,15 +271,14 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
   <section id="podcast">
     <div class="wrap">
       <div class="tab"><h2>Podcast</h2></div>
-      <p class="brand">ケンチのナカミ💭</p>
-      <p class="brand-sub">The Podcast</p>
-      <div class="pod-art"><img src="images/nakami-podcast.jpg" alt="" width="480" height="480" loading="lazy"></div>
+      <p class="brand">松本ケンチザンガ</p>
+      <p class="brand-sub">Official Podcast</p>
       <div class="podcast-desc jp" style="margin-top:28px"><p><span>日常のたわいもない話から、</span><span>チームメイトなど</span><span>ゲストを招いての</span><span>対談企画まで。</span></p><p><span>松本ケンチザンガの</span><span>人生の一部を、</span><span>声を通して</span><span>お届けします。</span></p></div>
       <p class="tags">日常トーク　/　対談企画　/　チームメイト　/　友人ゲスト</p>
       <div class="pod-card">
         <div class="pod-head">
-          <div class="pod-icon" aria-hidden="true">🎙️</div>
-          <div><p class="pod-name">ケンチのナカミ💭</p><p class="pod-sub">Matsumoto Kentshizanga</p></div>
+          <div class="pod-icon" aria-hidden="true"><img src="images/podcast-icon.jpg" alt="" width="256" height="256" loading="lazy"></div>
+          <div><p class="pod-name">松本ケンチザンガ</p><p class="pod-sub">Official Podcast</p></div>
         </div>
         <div class="list">
           <h3>Latest episodes</h3>
