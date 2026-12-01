@@ -1,7 +1,9 @@
 [build]
   publish = "public"
   command = ""
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!memo-app'"
+  # Skip the build only when nothing outside memo-app changed since the last build.
+  # (If Netlify has no earlier build to compare with, both refs are the same: build then.)
+  ignore = "test \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!memo-app'"
 
 [functions]
   directory = "netlify/functions"
