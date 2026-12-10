@@ -158,12 +158,6 @@ section+section{border-top:1px solid var(--line)}
 .cform textarea{min-height:180px;resize:vertical;line-height:1.7}
 .cform input:focus,.cform textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 .cform fieldset{border:0}
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cform .chips label{display:block;margin:0;color:var(--ink);letter-spacing:.04em}
-.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--ink);font-size:14px;letter-spacing:.04em;cursor:pointer;transition:background .15s,color .15s}
-.chips input:checked+span{background:var(--ink);color:var(--bg);font-weight:700}
-.chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
 .cform .opt{color:var(--sub);font-size:11px;margin-left:6px}
 .cform button{width:100%;min-height:58px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-size:15px;font-weight:700;letter-spacing:.12em;cursor:pointer}
 .cform button:disabled{opacity:.5}
@@ -347,22 +341,14 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
     <div class="wrap">
       <div class="tab"><h2>Contact</h2></div>
       <p class="lead" style="margin-bottom:20px">お仕事のご依頼</p>
-      <p class="jp"><span>出演・取材、</span><span>講演、</span><span>コラボなど、</span><span>お仕事のご相談は</span><span>こちらから</span><span>お送りください。</span></p>
+      <p class="jp"><span>お仕事のご相談は</span><span>こちらから</span><span>お送りください。</span></p>
       <form class="cform" id="cform" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="contact">
         <p class="hp"><label>空欄のままにしてください<input name="bot-field"></label></p>
-        <fieldset class="f"><legend><b>TYPE</b>ご依頼の種類</legend>
-          <div class="chips">
-            <label><input type="radio" name="type" value="出演・取材" required><span>出演・取材</span></label>
-            <label><input type="radio" name="type" value="講演"><span>講演</span></label>
-            <label><input type="radio" name="type" value="コラボ"><span>コラボ</span></label>
-            <label><input type="radio" name="type" value="その他"><span>その他</span></label>
-          </div>
-        </fieldset>
         <div class="f"><label for="c-name"><b>NAME</b>お名前</label><input type="text" id="c-name" name="name" autocomplete="name" required></div>
         <div class="f"><label for="c-company"><b>COMPANY</b>会社名・団体名<span class="opt">任意</span></label><input type="text" id="c-company" name="company" autocomplete="organization"></div>
         <div class="f"><label for="c-email"><b>EMAIL</b>メールアドレス</label><input type="email" id="c-email" name="email" autocomplete="email" required></div>
-        <div class="f"><label for="c-message"><b>MESSAGE</b>ご依頼内容</label><textarea id="c-message" name="message" required placeholder="日時・場所・内容など、分かる範囲でご記入ください"></textarea></div>
+        <div class="f"><label for="c-message"><b>MESSAGE</b>ご依頼内容</label><textarea id="c-message" name="message" required placeholder="出演・取材・講演・コラボなど&#10;ご依頼の内容をご記入ください"></textarea></div>
         <p class="form-error" id="cform-error">送信できませんでした。時間をおいてもう一度お試しください。</p>
         <button type="submit">送信する</button>
       </form>
