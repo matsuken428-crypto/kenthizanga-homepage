@@ -150,6 +150,17 @@ section+section{border-top:1px solid var(--line)}
 .item .cap small{display:block;font-size:12px;color:var(--sub);overflow-wrap:anywhere}
 .item:hover .cap{text-decoration:underline;text-underline-offset:3px}
 
+/* speaking */
+.themes{display:grid;gap:0;border-top:1px solid var(--line);margin-top:36px}
+.theme{padding:24px 0;border-bottom:1px solid var(--line);text-align:left}
+.theme .for{font-size:11.5px;letter-spacing:.1em;color:var(--sub);text-transform:uppercase}
+.theme h3{font-size:18px;font-weight:700;line-height:1.45;margin-top:6px;letter-spacing:-.01em}
+.theme p{margin-top:10px;font-size:14px;line-height:1.9}
+@media (min-width:640px){.themes{grid-template-columns:1fr 1fr}.theme:first-child{padding-right:24px;border-right:1px solid var(--line)}.theme:last-child{padding-left:24px}}
+#speaking .profile{margin-top:0;border-top:0}
+.speak-cta{background:var(--tile);margin-top:40px;padding:32px 20px;text-align:center}
+.speak-cta p{font-size:14px;line-height:1.9}
+.speak-cta .btn{margin-top:20px}
 /* contact */
 #contact{text-align:center}
 #contact p:not(.lead){font-size:14px;line-height:2}
@@ -180,6 +191,7 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
   <nav class="menu" id="menu" aria-label="メニュー">
     <ul>
       <li><a href="#about">ABOUT</a></li>
+      <li><a href="#speaking">SPEAKING</a></li>
       <li><a href="#stats">STATS</a></li>
       <li><a href="#note">NOTE</a></li>
       <li><a href="#podcast">PODCAST</a></li>
@@ -200,7 +212,8 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
       <div class="actions">
         <a class="btn solid" href="https://note.com/ken_tshizanga/membership/join" target="_blank" rel="noopener">メンバーシップに参加する</a>
         <a class="btn" href="https://podcasts.apple.com/jp/podcast/%E6%9D%BE%E6%9C%AC%E3%82%B1%E3%83%B3%E3%83%81%E3%82%B6%E3%83%B3%E3%82%AC/id1887278282" target="_blank" rel="noopener">PODCASTを聴く</a>
-        <a class="text-link" href="#contact">お仕事のお問い合わせはこちら</a>
+        <a class="btn" href="#speaking">講演・お仕事のご依頼</a>
+        <!-- 公式LINEができたらここに「LINEに登録」ボタンを追加 -->
       </div>
     </div>
   </div>
@@ -208,7 +221,7 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
   <section id="about">
     <div class="wrap">
       <div class="tab"><h2>About</h2></div>
-      <p class="lead">J3からPremier Leagueへ</p>
+      <p class="lead">J2からPremier Leagueへ</p>
       <div class="body-text jp"><p><span>埼玉県越谷市出身。</span><span>日本人の母と、</span><span>コンゴ民主共和国の父を</span><span>持つ。</span></p><p><span>駒澤大学3年次に</span><span>CBからFWへ転向し、</span><span>わずか1年で</span><span>プロ内定を</span><span>勝ち取った、</span><span>異色の経歴の</span><span>持ち主。</span></p><p><span>ブラウブリッツ秋田、</span><span>奈良クラブを経て、</span><span>現在は</span><span>テゲバジャーロ宮崎の</span><span>FWとして</span><span>プレー。</span></p><p><span>サッカー以外でも、</span><span>自身のアパレルブランド</span><span>「Kentshi zanga」を</span><span>立ち上げ、</span><span>活動の幅を</span><span>広げている。</span></p><p><span>目標は、</span><span>England Premier Leagueでの</span><span>2桁ゴール。</span></p></div>
       <dl class="profile">
         <div><dt>Position</dt><dd>FW　#42</dd></div>
@@ -218,6 +231,28 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
         <div><dt>Career</dt><dd class="jp"><span>駒澤大学 →</span><span>ブラウブリッツ秋田 →</span><span>奈良クラブ →</span><span>テゲバジャーロ宮崎</span></dd></div>
         <div><dt>Brand</dt><dd><a href="https://kentshizanga.base.shop/" target="_blank" rel="noopener">Kentshi zanga</a></dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section id="speaking">
+    <div class="wrap">
+      <div class="tab"><h2>Speaking</h2></div>
+      <p class="lead">考え方と行動力を、<br>届ける。</p>
+      <div class="body-text jp"><p><span>大学ではCチームからのスタート。</span><span>3年次にDFからFWへ転向し、</span><span>わずか1年でプロ内定を</span><span>つかんだ。</span></p><p><span>サッカーの外でも</span><span>アパレルブランドを立ち上げ、</span><span>自分で決めて、</span><span>自分で動いてきた。</span></p><p><span>その「考え方」と「行動力」を、</span><span>学校・企業・団体の皆さまに</span><span>お話しします。</span></p></div>
+      <div class="themes">
+        <div class="theme"><p class="for">For Students — 中学・高校・大学</p><h3>Cチームからプロへ。<br>DF→FW転向1年でつかんだ逆転の考え方</h3><p>試合に出られない時期に何を考え、どう動いたか。ポジション転向の決断と、結果を出すまでの1年間。</p></div>
+        <div class="theme"><p class="for">For Companies — 企業・団体</p><h3>決めて、動く。<br>プロサッカー選手の行動力のつくり方</h3><p>目標の立て方、迷ったときの決め方、競技とアパレル事業を両立する時間の使い方。</p></div>
+      </div>
+      <dl class="profile">
+        <div><dt>For</dt><dd class="jp"><span>学校（中学・高校・大学）、</span><span>企業、</span><span>自治体・団体</span></dd></div>
+        <div><dt>Style</dt><dd class="jp"><span>講演・授業・社内研修・</span><span>トークイベント</span><span>（オンライン可）</span></dd></div>
+        <div><dt>Time</dt><dd class="jp"><span>60分目安</span><span>（ご相談に応じます）</span></dd></div>
+        <div><dt>Fee</dt><dd class="jp"><span>内容・場所に応じて</span><span>ご相談ください</span></dd></div>
+      </dl>
+      <div class="speak-cta">
+        <p class="jp"><span>講演・取材・イベント出演など、</span><span>お仕事のご依頼は</span><span>こちらから。</span></p>
+        <a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLScTaWKjfKd4SZ-ZEkzjVJ2QqUPTzVYggdxlijSm74K4BmGpig/viewform" target="_blank" rel="noopener">講演・お仕事を依頼する</a>
+      </div>
     </div>
   </section>
 
@@ -324,7 +359,7 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
     <div class="wrap">
       <div class="tab"><h2>Contact</h2></div>
       <p class="lead" style="margin-bottom:20px">お仕事のご依頼</p>
-      <p class="jp"><span>スポンサー・</span><span>メディア・</span><span>イベント等、</span><span>お仕事に関する</span><span>ご相談は</span><span>こちらから</span><span>お願いいたします。</span></p><p class="jp"><span>内容を確認後、</span><span>こちらから</span><span>ご返信いたします。</span></p>
+      <p class="jp"><span>スポンサー・</span><span>メディア・</span><span>講演・</span><span>イベント等、</span><span>お仕事に関する</span><span>ご相談は</span><span>こちらから</span><span>お願いいたします。</span></p><p class="jp"><span>内容を確認後、</span><span>こちらから</span><span>ご返信いたします。</span></p>
       <div class="center"><a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLScTaWKjfKd4SZ-ZEkzjVJ2QqUPTzVYggdxlijSm74K4BmGpig/viewform" target="_blank" rel="noopener">お問い合わせフォームへ</a></div>
       <p class="note jp"><span>いただいたお問い合わせには、</span><span>順次ご返信いたします。</span></p>
     </div>
@@ -336,6 +371,8 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
     <div class="foot">
       <ul>
         <li><a href="#about">ABOUT</a></li>
+        <li><a href="#speaking">SPEAKING</a></li>
+      <li><a href="#speaking">SPEAKING</a></li>
         <li><a href="#stats">STATS</a></li>
         <li><a href="#note">NOTE</a></li>
         <li><a href="#podcast">PODCAST</a></li>
