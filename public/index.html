@@ -150,17 +150,28 @@ section+section{border-top:1px solid var(--line)}
 .item .cap small{display:block;font-size:12px;color:var(--sub);overflow-wrap:anywhere}
 .item:hover .cap{text-decoration:underline;text-underline-offset:3px}
 
-/* speaking */
-.themes{display:grid;gap:0;border-top:1px solid var(--line);margin-top:36px}
-.theme{padding:24px 0;border-bottom:1px solid var(--line);text-align:left}
-.theme .for{font-size:11.5px;letter-spacing:.1em;color:var(--sub);text-transform:uppercase}
-.theme h3{font-size:18px;font-weight:700;line-height:1.45;margin-top:6px;letter-spacing:-.01em}
-.theme p{margin-top:10px;font-size:14px;line-height:1.9}
-@media (min-width:640px){.themes{grid-template-columns:1fr 1fr}.theme:first-child{padding-right:24px;border-right:1px solid var(--line)}.theme:last-child{padding-left:24px}}
-#speaking .profile{margin-top:0;border-top:0}
-.speak-cta{background:var(--tile);margin-top:40px;padding:32px 20px;text-align:center}
-.speak-cta p{font-size:14px;line-height:1.9}
-.speak-cta .btn{margin-top:20px}
+/* contact form */
+.cform{margin-top:40px;text-align:left;display:grid;gap:28px}
+.cform .f label,.cform .f legend{display:block;font-size:11.5px;letter-spacing:.1em;color:var(--sub);margin-bottom:10px}
+.cform .f label b,.cform .f legend b{font-weight:700;color:var(--ink);letter-spacing:.12em;margin-right:8px}
+.cform input[type=text],.cform input[type=email],.cform textarea{width:100%;border:1px solid var(--ink);border-radius:0;background:var(--bg);font:inherit;font-size:16px;padding:14px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.cform textarea{min-height:180px;resize:vertical;line-height:1.7}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--ink);outline-offset:0}
+.cform fieldset{border:0}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cform .chips label{display:block;margin:0;color:var(--ink);letter-spacing:.04em}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--ink);font-size:14px;letter-spacing:.04em;cursor:pointer;transition:background .15s,color .15s}
+.chips input:checked+span{background:var(--ink);color:var(--bg);font-weight:700}
+.chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.cform .opt{color:var(--sub);font-size:11px;margin-left:6px}
+.cform button{width:100%;min-height:58px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-size:15px;font-weight:700;letter-spacing:.12em;cursor:pointer}
+.cform button:disabled{opacity:.5}
+.hp{position:absolute;left:-9999px}
+.sent{display:none;margin-top:40px;border:1px solid var(--ink);padding:40px 20px;text-align:center}
+.sent strong{display:block;font-size:20px;letter-spacing:-.01em}
+.sent p{margin-top:10px;font-size:14px}
+.form-error{display:none;color:#b00020;font-size:13px;text-align:center}
 /* contact */
 #contact{text-align:center}
 #contact p:not(.lead){font-size:14px;line-height:2}
@@ -191,7 +202,6 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
   <nav class="menu" id="menu" aria-label="メニュー">
     <ul>
       <li><a href="#about">ABOUT</a></li>
-      <li><a href="#speaking">SPEAKING</a></li>
       <li><a href="#stats">STATS</a></li>
       <li><a href="#note">NOTE</a></li>
       <li><a href="#podcast">PODCAST</a></li>
@@ -212,7 +222,7 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
       <div class="actions">
         <a class="btn solid" href="https://note.com/ken_tshizanga/membership/join" target="_blank" rel="noopener">メンバーシップに参加する</a>
         <a class="btn" href="https://podcasts.apple.com/jp/podcast/%E6%9D%BE%E6%9C%AC%E3%82%B1%E3%83%B3%E3%83%81%E3%82%B6%E3%83%B3%E3%82%AC/id1887278282" target="_blank" rel="noopener">PODCASTを聴く</a>
-        <a class="btn" href="#speaking">講演・お仕事のご依頼</a>
+        <a class="btn" href="#contact">お仕事の依頼</a>
         <!-- 公式LINEができたらここに「LINEに登録」ボタンを追加 -->
       </div>
     </div>
@@ -231,28 +241,6 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
         <div><dt>Career</dt><dd class="jp"><span>駒澤大学 →</span><span>ブラウブリッツ秋田 →</span><span>奈良クラブ →</span><span>テゲバジャーロ宮崎</span></dd></div>
         <div><dt>Brand</dt><dd><a href="https://kentshizanga.base.shop/" target="_blank" rel="noopener">Kentshi zanga</a></dd></div>
       </dl>
-    </div>
-  </section>
-
-  <section id="speaking">
-    <div class="wrap">
-      <div class="tab"><h2>Speaking</h2></div>
-      <p class="lead">考え方と行動力を、<br>届ける。</p>
-      <div class="body-text jp"><p><span>大学ではCチームからのスタート。</span><span>3年次にDFからFWへ転向し、</span><span>わずか1年でプロ内定を</span><span>つかんだ。</span></p><p><span>サッカーの外でも</span><span>アパレルブランドを立ち上げ、</span><span>自分で決めて、</span><span>自分で動いてきた。</span></p><p><span>その「考え方」と「行動力」を、</span><span>学校・企業・団体の皆さまに</span><span>お話しします。</span></p></div>
-      <div class="themes">
-        <div class="theme"><p class="for">For Students — 中学・高校・大学</p><h3>Cチームからプロへ。<br>DF→FW転向1年でつかんだ逆転の考え方</h3><p>試合に出られない時期に何を考え、どう動いたか。ポジション転向の決断と、結果を出すまでの1年間。</p></div>
-        <div class="theme"><p class="for">For Companies — 企業・団体</p><h3>決めて、動く。<br>プロサッカー選手の行動力のつくり方</h3><p>目標の立て方、迷ったときの決め方、競技とアパレル事業を両立する時間の使い方。</p></div>
-      </div>
-      <dl class="profile">
-        <div><dt>For</dt><dd class="jp"><span>学校（中学・高校・大学）、</span><span>企業、</span><span>自治体・団体</span></dd></div>
-        <div><dt>Style</dt><dd class="jp"><span>講演・授業・社内研修・</span><span>トークイベント</span><span>（オンライン可）</span></dd></div>
-        <div><dt>Time</dt><dd class="jp"><span>60分目安</span><span>（ご相談に応じます）</span></dd></div>
-        <div><dt>Fee</dt><dd class="jp"><span>内容・場所に応じて</span><span>ご相談ください</span></dd></div>
-      </dl>
-      <div class="speak-cta">
-        <p class="jp"><span>講演・取材・イベント出演など、</span><span>お仕事のご依頼は</span><span>こちらから。</span></p>
-        <a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLScTaWKjfKd4SZ-ZEkzjVJ2QqUPTzVYggdxlijSm74K4BmGpig/viewform" target="_blank" rel="noopener">講演・お仕事を依頼する</a>
-      </div>
     </div>
   </section>
 
@@ -359,9 +347,26 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
     <div class="wrap">
       <div class="tab"><h2>Contact</h2></div>
       <p class="lead" style="margin-bottom:20px">お仕事のご依頼</p>
-      <p class="jp"><span>スポンサー・</span><span>メディア・</span><span>講演・</span><span>イベント等、</span><span>お仕事に関する</span><span>ご相談は</span><span>こちらから</span><span>お願いいたします。</span></p><p class="jp"><span>内容を確認後、</span><span>こちらから</span><span>ご返信いたします。</span></p>
-      <div class="center"><a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLScTaWKjfKd4SZ-ZEkzjVJ2QqUPTzVYggdxlijSm74K4BmGpig/viewform" target="_blank" rel="noopener">お問い合わせフォームへ</a></div>
-      <p class="note jp"><span>いただいたお問い合わせには、</span><span>順次ご返信いたします。</span></p>
+      <p class="jp"><span>出演・取材、</span><span>講演、</span><span>コラボなど、</span><span>お仕事のご相談は</span><span>こちらから</span><span>お送りください。</span></p>
+      <form class="cform" id="cform" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hp"><label>空欄のままにしてください<input name="bot-field"></label></p>
+        <fieldset class="f"><legend><b>TYPE</b>ご依頼の種類</legend>
+          <div class="chips">
+            <label><input type="radio" name="type" value="出演・取材" required><span>出演・取材</span></label>
+            <label><input type="radio" name="type" value="講演"><span>講演</span></label>
+            <label><input type="radio" name="type" value="コラボ"><span>コラボ</span></label>
+            <label><input type="radio" name="type" value="その他"><span>その他</span></label>
+          </div>
+        </fieldset>
+        <div class="f"><label for="c-name"><b>NAME</b>お名前</label><input type="text" id="c-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="c-company"><b>COMPANY</b>会社名・団体名<span class="opt">任意</span></label><input type="text" id="c-company" name="company" autocomplete="organization"></div>
+        <div class="f"><label for="c-email"><b>EMAIL</b>メールアドレス</label><input type="email" id="c-email" name="email" autocomplete="email" required></div>
+        <div class="f"><label for="c-message"><b>MESSAGE</b>ご依頼内容</label><textarea id="c-message" name="message" required placeholder="日時・場所・内容など、分かる範囲でご記入ください"></textarea></div>
+        <p class="form-error" id="cform-error">送信できませんでした。時間をおいてもう一度お試しください。</p>
+        <button type="submit">送信する</button>
+      </form>
+      <div class="sent" id="cform-sent" role="status"><strong>送信しました。</strong><p>内容を確認してご連絡します。</p></div>
     </div>
   </section>
 </main>
@@ -371,8 +376,6 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
     <div class="foot">
       <ul>
         <li><a href="#about">ABOUT</a></li>
-        <li><a href="#speaking">SPEAKING</a></li>
-      <li><a href="#speaking">SPEAKING</a></li>
         <li><a href="#stats">STATS</a></li>
         <li><a href="#note">NOTE</a></li>
         <li><a href="#podcast">PODCAST</a></li>
@@ -406,6 +409,13 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
   // header offset for in-page links
   document.documentElement.style.scrollPaddingTop = '72px';
 })();
+</script>
+<script>
+(function(){var f=document.getElementById('cform');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;document.getElementById('cform-error').style.display='none';
+fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+.then(function(r){if(!r.ok)throw 0;f.style.display='none';document.getElementById('cform-sent').style.display='block';})
+.catch(function(){b.disabled=false;document.getElementById('cform-error').style.display='block';});});})();
 </script>
 <script id="live-update">
 /* 最新のスタッツとnote・ラジオ・Podcastを /api/latest から取得して差し替える（失敗時はHTMLの値をそのまま表示） */
