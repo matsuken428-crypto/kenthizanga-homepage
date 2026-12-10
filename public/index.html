@@ -350,8 +350,11 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
       <p class="jp"><span>お仕事のご相談は</span><span>こちらから</span><span>お送りください。</span></p>
       <button type="button" class="form-toggle" id="form-toggle" aria-expanded="false" aria-controls="form-panel">依頼フォームを開く<span class="pm" aria-hidden="true">＋</span></button>
       <div class="form-panel" id="form-panel" hidden>
-      <form class="cform" id="cform" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="contact">
+      <form class="cform" id="cform" name="contact" method="POST" action="https://api.web3forms.com/submit">
+        <!-- Web3Forms: 送信内容を kentshi.company@gmail.com にメールで届ける。アクセスキーは公開してOKなもの -->
+        <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+        <input type="hidden" name="subject" value="【HP】お仕事のご依頼が届きました">
+        <input type="hidden" name="from_name" value="kentshizanga.com">
         <p class="hp"><label>空欄のままにしてください<input name="bot-field"></label></p>
         <div class="f"><label for="c-name"><b>NAME</b>お名前</label><input type="text" id="c-name" name="name" autocomplete="name" required></div>
         <div class="f"><label for="c-company"><b>COMPANY</b>会社名・団体名<span class="opt">任意</span></label><input type="text" id="c-company" name="company" autocomplete="organization"></div>
@@ -414,9 +417,11 @@ if(location.hash==='#contact')set(true);})();
 </script>
 <script>
 (function(){var f=document.getElementById('cform');if(!f)return;
+function done(){f.style.display='none';document.getElementById('form-toggle').style.display='none';document.getElementById('cform-sent').style.display='block';}
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;document.getElementById('cform-error').style.display='none';
-fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
-.then(function(r){if(!r.ok)throw 0;f.style.display='none';document.getElementById('form-toggle').style.display='none';document.getElementById('cform-sent').style.display='block';})
+var d=Object.fromEntries(new FormData(f));if(d['bot-field']){done();return;}delete d['bot-field'];
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+.then(function(r){return r.json();}).then(function(j){if(!j.success)throw 0;done();})
 .catch(function(){b.disabled=false;document.getElementById('cform-error').style.display='block';});});})();
 </script>
 <script id="live-update">
